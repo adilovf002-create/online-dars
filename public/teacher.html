@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>O'qituvchi doskasi</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="teacher">
+  <!-- Kirish -->
+  <section id="login" class="card-screen">
+    <form class="card" id="loginForm">
+      <h1>O'qituvchi</h1>
+      <label>Parol<input type="password" id="pw" required autocomplete="current-password"></label>
+      <label>Dars xonasi nomi<input id="roomName" value="dars" pattern="[a-zA-Z0-9_\-]+" title="Faqat lotin harflari va raqamlar"></label>
+      <button class="primary" type="submit">Darsni boshlash</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+  </section>
+
+  <!-- Dars -->
+  <section id="lesson" hidden>
+    <header class="toolbar">
+      <div class="group" id="colors"></div>
+      <div class="group">
+        <button data-width="2" class="w" title="Ingichka"><i class="ln" style="height:2px"></i></button>
+        <button data-width="4" class="w on" title="O'rta"><i class="ln" style="height:4px"></i></button>
+        <button data-width="9" class="w" title="Qalin"><i class="ln" style="height:8px"></i></button>
+      </div>
+      <div class="group">
+        <button id="eraser" title="O'chirg'ich">🧽</button>
+        <button id="undo" title="Orqaga">↶</button>
+        <button id="clear" title="Tozalash">🗑</button>
+      </div>
+      <div class="group">
+        <button id="prev">◀</button>
+        <span id="pageInfo">1 / 1</span>
+        <button id="next">▶</button>
+        <button id="addPage" title="Yangi toza sahifa">＋📃</button>
+        <label class="btn" title="PDF ochish">📄 PDF<input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden></label>
+      </div>
+      <div class="group right">
+        <button id="mic" class="on">🎤 Yoniq</button>
+        <button id="togglePanel">👥 <span id="count">0</span></button>
+      </div>
+    </header>
+    <main class="main">
+      <div id="boardHost" class="board-host"></div>
+      <aside id="panel" class="panel">
+        <div class="share">
+          <div class="muted">O'quvchilar uchun havola:</div>
+          <input id="link" readonly>
+          <div class="row">
+            <button id="copy">Nusxa olish</button>
+            <a id="tg" class="btn tg" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+        <h3>Qatnashayotganlar (<span id="count2">0</span>)</h3>
+        <ul id="people"></ul>
+        <div class="status" id="status">Ulanmoqda…</div>
+      </aside>
+    </main>
+  </section>
+  <div id="audio" hidden></div>
+
+  <script src="/lib/livekit-client.js"></script>
+  <script src="/lib/pdf.min.js"></script>
+  <script src="/board.js"></script>
+  <script src="/teacher.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
+</body>
+</html>

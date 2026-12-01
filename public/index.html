@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Onlayn dars</title>
+  <meta name="theme-color" content="#1f3a5f">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="student">
+  <section id="join" class="card-screen">
+    <form class="card" id="joinForm">
+      <h1>Onlayn darsga kirish</h1>
+      <label>Ism<input id="first" required minlength="2" maxlength="40" autocomplete="given-name"></label>
+      <label>Familiya<input id="last" required minlength="2" maxlength="40" autocomplete="family-name"></label>
+      <button class="primary" type="submit">Darsga kirish</button>
+      <p class="err" id="joinErr"></p>
+    </form>
+  </section>
+
+  <section id="lesson" hidden>
+    <header class="toolbar">
+      <span id="me" class="muted"></span>
+      <span id="teacherState" class="pill">O'qituvchi kutilmoqda…</span>
+      <span id="pageInfo" class="muted"></span>
+      <div class="group right">
+        <button id="sound" hidden>🔊 Ovozni yoqish</button>
+        <button id="mic">🔇 Mikrofon o'chiq</button>
+      </div>
+    </header>
+    <main class="main">
+      <div id="boardHost" class="board-host"></div>
+    </main>
+    <div class="status floating" id="status"></div>
+  </section>
+  <div id="audio" hidden></div>
+
+  <script src="/lib/livekit-client.js"></script>
+  <script src="/lib/pdf.min.js"></script>
+  <script src="/board.js"></script>
+  <script src="/student.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
+</body>
+</html>

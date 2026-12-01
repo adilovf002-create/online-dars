@@ -1,0 +1,15 @@
+{
+  "name": "onlayn-dars",
+  "version": "1.0.0",
+  "description": "Engil onlayn dars: o'qituvchi doskasi, PDF, ovoz (LiveKit)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "livekit-client": "2.26.0",
+    "livekit-server-sdk": "2.20.1",
+    "multer": "^2.0.2",
+    "pdfjs-dist": "3.11.174"
+  }
+}
