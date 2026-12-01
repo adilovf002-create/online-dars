@@ -26,14 +26,12 @@ Ovoz LiveKit (WebRTC) orqali uzatiladi — bu Zoom ishlatadigan texnologiyaga o'
 
 Bepul tarifda oyiga bir necha ming daqiqa ulanish beriladi — kichik guruh darslari uchun odatda yetadi.
 
-### 2-qadam. Kodni GitHub'ga joylash
-1. https://github.com da ro'yxatdan o'ting.
-2. Yangi repository yarating (masalan `onlayn-dars`) va shu papkadagi barcha fayllarni yuklang
-   ("Add file → Upload files", `node_modules` papkasi kerak emas).
+### 2-qadam. Kod GitHub'da
+Kod allaqachon https://github.com/adilovf002-create/online-dars ga joylangan — bu qadamni o'tkazib yuboring.
 
 ### 3-qadam. Render.com (sayt ishlaydigan joy)
 1. https://render.com ga GitHub orqali kiring.
-2. **New → Web Service** → `onlayn-dars` repository'ni tanlang.
+2. **New → Web Service** → `online-dars` repository'ni tanlang.
 3. Sozlamalar: Build command `npm install`, Start command `npm start`.
 4. **Environment** bo'limiga 4 ta qiymat qo'shing:
    | Nomi | Qiymati |
